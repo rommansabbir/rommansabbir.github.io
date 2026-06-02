@@ -10,7 +10,7 @@
   <meta name="description" content="Md. Romman Sabbir is a Senior Mobile & Product Engineer from Bangladesh focused on Kotlin, Android, KMP, Spring Boot, scalable mobile platforms, product engineering, open source, and technical leadership." />
   <meta name="keywords" content="Romman Sabbir, Md. Romman Sabbir, Senior Android Engineer, Senior Mobile Engineer, Kotlin Developer, Android Developer Bangladesh, Kotlin Multiplatform, KMP, Spring Boot Kotlin, Product Engineer, Mobile Engineering Lead, Ami Probashi, yLnk, Open Source Android, Parse SDK Android, MVVM, MVI, Clean Architecture, SOLID, Design Patterns, Droidcon Bangladesh, Kotlin Adda, CloudCamp Bangladesh, Hashnode, Medium, Romman Sabbir Music" />
   <meta name="author" content="Md. Romman Sabbir" />
-  <link rel="canonical" href="https://rommansabbir.com/" />
+  <link rel="canonical" href="https://portfolio.rommansabbir.com/" />
   <link rel="icon" href="https://avatars.githubusercontent.com/u/25950083?v=4" />
   <link rel="apple-touch-icon" href="https://avatars.githubusercontent.com/u/25950083?v=4" />
 
@@ -18,7 +18,7 @@
   <meta property="og:title" content="Md. Romman Sabbir | Senior Mobile & Product Engineer" />
   <meta property="og:description" content="Kotlin, Android, KMP, Spring Boot, scalable mobile platforms, product engineering, open source, and technical leadership." />
   <meta property="og:image" content="https://media.licdn.com/dms/image/v2/D4D16AQEy58M1O7LGOQ/profile-displaybackgroundimage-shrink_350_1400/B4DZub7HiuLkAY-/0/1767847526271?e=1781740800&v=beta&t=qXPm6WvnLkru4OmWP1OnM5OtjLdHpMASZE3df0MWYYs" />
-  <meta property="og:url" content="https://rommansabbir.com/" />
+  <meta property="og:url" content="https://portfolio.rommansabbir.com/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Md. Romman Sabbir | Senior Mobile & Product Engineer" />
   <meta name="twitter:description" content="Senior mobile/product engineer building scalable Android, Kotlin and backend systems." />
@@ -42,7 +42,7 @@
     "sameAs": [
       "https://www.linkedin.com/in/rommansabbir/",
       "https://github.com/rommansabbir",
-      "https://ylnk.cc/mycv?pf",
+      "https://ylnk.cc/mycv?ln",
       "https://rommansabbir.com",
       "https://rommansabbir.medium.com",
       "https://ylnk.cc/spotify-rommansabbir",
@@ -135,9 +135,9 @@
       position: absolute;
       top: 24px;
       left: 24px;
-      width: 126px;
-      height: 126px;
-      padding: 8px;
+      width: 112px;
+      height: 112px;
+      padding: 7px;
       border-radius: 28px;
       background: rgba(255,255,255,.14);
       border: 1px solid rgba(255,255,255,.28);
@@ -151,7 +151,13 @@
       border-radius: 22px;
       display: block;
     }
-    .cover-label { max-width: 740px; color: #fff; }
+    .cover-label {
+      width: min(760px, calc(100% - 300px));
+      max-width: 760px;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
     .cover-label strong { display: block; font-size: clamp(24px, 4vw, 42px); line-height: 1.08; letter-spacing: -.045em; }
     .availability { margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 10px 14px; border-radius: 999px; background: rgba(255, 255, 255, .96); color: var(--text); font-weight: 800; font-size: 13px; box-shadow: 0 16px 30px rgba(0,0,0,.18); }
     .pulse { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 999px; background: #22c55e; box-shadow: 0 0 0 6px rgba(34, 197, 94, .16); }
@@ -471,6 +477,107 @@
       .intro > div:not(.avatar-card) .quick-links { justify-content: center; text-align: center; }
     }
 
+
+    /* v14 hero overlap fixes for desktop mode on mobile browsers */
+    @media (max-width: 1180px) {
+      .cover-rs-logo {
+        width: 96px;
+        height: 96px;
+        top: 20px;
+        left: 20px;
+        padding: 6px;
+        border-radius: 24px;
+      }
+      .cover-rs-logo img { border-radius: 18px; }
+      .cover-label {
+        width: min(700px, calc(100% - 250px));
+        max-width: 700px;
+      }
+      .cover-label strong {
+        font-size: clamp(24px, 4vw, 40px);
+      }
+    }
+    @media (max-width: 960px) {
+      .cover {
+        min-height: 320px;
+        padding: 22px;
+      }
+      .cover-rs-logo {
+        width: 82px;
+        height: 82px;
+        top: 16px;
+        left: 16px;
+        padding: 5px;
+        border-radius: 20px;
+      }
+      .cover-rs-logo img { border-radius: 15px; }
+      .cover-label {
+        width: min(620px, calc(100% - 180px));
+        max-width: 620px;
+      }
+      .cover-label strong {
+        font-size: clamp(22px, 4.6vw, 34px);
+        line-height: 1.12;
+      }
+      .cover-label .availability {
+        max-width: min(100%, 620px);
+        font-size: 12.5px;
+      }
+    }
+
+    /* v13 mobile hero + CV-exact experience fixes */
+    @media (max-width: 760px) {
+      .cover {
+        min-height: 360px;
+        padding: 18px;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .cover-rs-logo {
+        width: 76px;
+        height: 76px;
+        top: 14px;
+        left: 14px;
+        padding: 5px;
+        border-radius: 20px;
+        z-index: 2;
+      }
+      .cover-rs-logo img { border-radius: 16px; }
+      .cover-label {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding-top: 96px;
+        text-align: center !important;
+        align-items: center !important;
+        z-index: 1;
+      }
+      .cover-label strong {
+        max-width: 100%;
+        font-size: clamp(24px, 8vw, 32px) !important;
+        line-height: 1.12;
+        letter-spacing: -.04em;
+        overflow-wrap: normal;
+      }
+      .cover-label .availability {
+        max-width: min(100%, 340px);
+        white-space: normal;
+        border-radius: 22px;
+        padding: 10px 12px;
+        font-size: 12px;
+        line-height: 1.45;
+        justify-content: center !important;
+        text-align: center !important;
+        align-items: center;
+      }
+    }
+    @media (max-width: 420px) {
+      .cover { min-height: 342px; padding: 16px; }
+      .cover-label strong { font-size: clamp(22px, 8vw, 29px) !important; }
+      .cover-label .availability { max-width: 100%; font-size: 11.5px; }
+    }
+
   </style>
 </head>
 <body>
@@ -489,7 +596,7 @@
         <a href="#opensource">Open Source</a>
         <a href="#writing">Writing</a>
         <a href="#music">Music</a>
-        <a class="resume" href="https://ylnk.cc/mycv?pf" target="_blank" rel="noopener">Resume</a>
+        <a class="resume" href="https://ylnk.cc/mycv?ln" target="_blank" rel="noopener">Resume</a>
       </nav>
     </div>
   </header>
@@ -517,7 +624,7 @@
               <h1>Building reliable Android products with Kotlin, architecture and backend ownership.</h1>
               <p class="lead">I am Md. Romman Sabbir, a Bangladesh-based engineer with 8+ years of experience across Android, Kotlin, KMP, Spring Boot, Nuxt.js, CI/CD, scalable mobile systems, developer tooling, and products used by millions.</p>
               <div class="actions">
-                <a class="button primary" href="https://ylnk.cc/mycv?pf" target="_blank" rel="noopener">View Updated CV</a>
+                <a class="button primary" href="https://ylnk.cc/mycv?ln" target="_blank" rel="noopener">View Updated CV</a>
                 <a class="button" href="mailto:rommansabbir@gmail.com">Contact</a>
                 <a class="button" href="#projects">Engineering Work</a>
               </div>
@@ -576,117 +683,128 @@
         </div>
 
         <div class="timeline" aria-label="Professional experience timeline">
-          <article class="timeline-item">
-            <div class="time">Jun 2021 — Present</div>
-            <div class="node" aria-hidden="true"></div>
-            <div class="role card">
-              <div class="role-head">
-                <div class="company">
-                  <img class="company-logo" src="https://play-lh.googleusercontent.com/MW_hMUYhE2v7j3t1sidTmJHP8FTeyctxdNTq2bQqXJn4hxf3SMa0uX7y4Hqzc7HqlA%3Dw240-h480" alt="Ami Probashi logo" />
-                  <div>
-                    <h3>Ami Probashi Limited</h3>
-                    <div class="mini">Assistant Engineering Manager / Lead Android Engineer · Dhaka, Bangladesh</div>
-                  </div>
+                  <article class="timeline-item">
+                    <div class="time">Jun 2021 — Present</div>
+                    <div class="node" aria-hidden="true"></div>
+                    <div class="role card">
+                      <div class="role-head">
+                        <div class="company">
+                          <img class="company-logo" src="https://play-lh.googleusercontent.com/MW_hMUYhE2v7j3t1sidTmJHP8FTeyctxdNTq2bQqXJn4hxf3SMa0uX7y4Hqzc7HqlA" alt="Ami Probashi logo" />
+                          <div>
+                            <h3>Ami Probashi Limited</h3>
+                            <div class="mini">Assistant Engineering Manager / Lead Android Engineer / Android Engineer · Dhaka, Bangladesh</div>
+                          </div>
+                        </div>
+                        <span class="badge">Platform leadership</span>
+                      </div>
+                      <p class="mini">Tech: Kotlin, Hilt, Coroutines, GraphQL, Firebase, Jetpack, Retrofit, Jenkins, Samsung Knox, Git</p>
+                      <ul class="clean">
+                        <li>Led Android development for applications serving 4M+ mobile users and supporting systems used by over 20M migrant workers globally.</li>
+                        <li>Architected scalable Android applications using Kotlin, MVVM, and Clean Architecture, improving maintainability and reducing technical debt across multiple releases.</li>
+                        <li>Designed and implemented CI/CD pipelines using Jenkins and Git workflows, improving deployment reliability and release efficiency.</li>
+                        <li>Built QR verification and biometric authentication systems deployed across Bangladesh TTC centers and international airports (Dhaka, Chittagong, Sylhet) supporting national migration infrastructure.</li>
+                        <li>Led engineering practices including TDD adoption, Git workflow standards, and architectural guidelines improving team productivity and code quality.</li>
+                        <li>Mentored Android engineers and coordinated cross-team collaboration with backend and product teams to deliver high-impact mobile features.</li>
+                      </ul>
+                      <div class="pill-row"><span class="pill">Kotlin</span><span class="pill">Hilt</span><span class="pill">Coroutines</span><span class="pill">GraphQL</span><span class="pill">Firebase</span><span class="pill">Jetpack</span><span class="pill">Retrofit</span><span class="pill">Jenkins</span><span class="pill">Samsung Knox</span><span class="pill">Git</span></div>
+                    </div>
+                  </article>
+        
+                  <article class="timeline-item">
+                    <div class="time">2023 — Present</div>
+                    <div class="node" aria-hidden="true"></div>
+                    <div class="role card">
+                      <div class="role-head">
+                        <div class="company">
+                          <img class="company-logo" src="https://cdn.ylnk.cc/assets/android-chrome-192x192.png" alt="yLnk logo" loading="lazy" />
+                          <div>
+                            <h3>yLnk</h3>
+                            <div class="mini">Founder & Product Engineer · Dhaka, Bangladesh</div>
+                          </div>
+                        </div>
+                        <span class="badge">Product ownership</span>
+                      </div>
+                      <ul class="clean">
+                        <li>Architected and developed a scalable link management and analytics platform using Spring Boot, Nuxt.js, and Kotlin.</li>
+                        <li>Built systems for URL shortening, QR generation, click analytics, campaign tracking, and Link-in-Bio functionality.</li>
+                        <li>Engineered backend APIs, authentication systems, analytics infrastructure, and production deployment pipelines.</li>
+                        <li>Leveraged AI-assisted frontend development while independently engineering backend systems and platform architecture.</li>
+                        <li>Maintained and evolved the platform continuously over 3+ years demonstrating long-term product ownership.</li>
+                      </ul>
+                      <div class="pill-row"><span class="pill">Spring Boot</span><span class="pill">Nuxt.js</span><span class="pill">Kotlin</span><span class="pill">Analytics</span><span class="pill">QR systems</span><span class="pill">Link-in-Bio</span><span class="pill">Product ownership</span></div>
+                    </div>
+                  </article>
+        
+                  <article class="timeline-item">
+                    <div class="time">Mar 2021 — Jun 2021</div>
+                    <div class="node" aria-hidden="true"></div>
+                    <div class="role card">
+                      <div class="role-head">
+                        <div class="company">
+                          <img class="company-logo" src="https://www.google.com/s2/favicons?domain=btracsolutions.com&sz=128" alt="Btrac Solutions logo" />
+                          <div>
+                            <h3>Btrac Solutions</h3>
+                            <div class="mini">Android Engineer · Project: Ami Probashi · Dhaka, Bangladesh</div>
+                          </div>
+                        </div>
+                        <span class="badge">Enterprise delivery</span>
+                      </div>
+                      <ul class="clean">
+                        <li>Developed Android features for the Ami Probashi ecosystem supporting millions of users through secure mobile workflows.</li>
+                        <li>Integrated REST and GraphQL APIs enabling real-time data synchronization and optimized network performance.</li>
+                        <li>Collaborated with product managers and backend teams to deliver production features within an Agile development environment.</li>
+                      </ul>
+                      <div class="pill-row"><span class="pill">Android</span><span class="pill">REST APIs</span><span class="pill">GraphQL</span><span class="pill">Agile</span><span class="pill">Production delivery</span></div>
+                    </div>
+                  </article>
+        
+                  <article class="timeline-item">
+                    <div class="time">Dec 2018 — Mar 2021</div>
+                    <div class="node" aria-hidden="true"></div>
+                    <div class="role card">
+                      <div class="role-head">
+                        <div class="company">
+                          <img class="company-logo" src="https://images.crunchbase.com/image/upload/c_pad,h_160,w_160,f_auto,b_white,q_auto:eco,dpr_2/ijwvprhaxwomyxhq1ldg?ik-sanitizeSvg=true" alt="TBLTechNerds logo" />
+                          <div>
+                            <h3>TBLTechNerds</h3>
+                            <div class="mini">Software Engineer (Android) · Denver, USA · Remote</div>
+                          </div>
+                        </div>
+                        <span class="badge">Remote engineering</span>
+                      </div>
+                      <ul class="clean">
+                        <li>Delivered multiple Android applications from concept to production deployment integrating REST APIs and shared backend systems.</li>
+                        <li>Worked within a fully remote international engineering team, collaborating across time zones and distributed development environments.</li>
+                        <li>Managed the full software development lifecycle (SDLC) including planning, development, testing, and release.</li>
+                        <li>Produced technical documentation improving developer onboarding and long-term maintainability of mobile codebases.</li>
+                      </ul>
+                      <div class="pill-row"><span class="pill">Android</span><span class="pill">REST APIs</span><span class="pill">Shared backend systems</span><span class="pill">SDLC</span><span class="pill">Remote</span><span class="pill">Documentation</span></div>
+                    </div>
+                  </article>
+        
+                  <article class="timeline-item">
+                    <div class="time">Jan 2018 — Dec 2018</div>
+                    <div class="node" aria-hidden="true"></div>
+                    <div class="role card">
+                      <div class="role-head">
+                        <div class="company">
+                          <img class="company-logo" src="https://media.licdn.com/dms/image/v2/C5103AQFa0DwJDXx_fg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1552581442601?e=1781740800&v=beta&t=GyOKmNXUREOSQDSOWr7k2iE799LSBgQgMifFt1c2NJg" alt="Glitch Studios logo" />
+                          <div>
+                            <h3>Glitch Studios</h3>
+                            <div class="mini">Software Engineer (Android) · Dhaka, Bangladesh</div>
+                          </div>
+                        </div>
+                        <span class="badge">Foundation</span>
+                      </div>
+                      <ul class="clean">
+                        <li>Developed native Android applications using Java, MVP/MVC architecture, SQLite, and Android system components.</li>
+                        <li>Optimized application performance to ensure reliable operation on low-end Android devices common in emerging markets.</li>
+                        <li>Improved user experience and responsiveness through UI optimization and efficient background services.</li>
+                      </ul>
+                      <div class="pill-row"><span class="pill">Android SDK</span><span class="pill">Java</span><span class="pill">MVP/MVC</span><span class="pill">SQLite</span><span class="pill">Performance</span><span class="pill">Background services</span></div>
+                    </div>
+                  </article>
                 </div>
-                <span class="badge">Platform leadership</span>
-              </div>
-              <ul class="clean">
-                <li>Led Android platform development for applications serving 4M+ mobile users and systems reaching 20M+ migrant workers globally.</li>
-                <li>Architected scalable Android applications using Kotlin, MVVM, Clean Architecture, modular design, Hilt, Coroutines, Flow, Jetpack, Retrofit, GraphQL, and Firebase.</li>
-                <li>Built QR verification, biometric verification, Samsung Knox based workflows, CI/CD pipelines, release automation, code quality practices, and mentoring systems.</li>
-              </ul>
-              <div class="pill-row"><span class="pill">Kotlin</span><span class="pill">MVVM</span><span class="pill">Clean Architecture</span><span class="pill">Hilt</span><span class="pill">Coroutines</span><span class="pill">GraphQL</span><span class="pill">Firebase</span><span class="pill">Jenkins</span><span class="pill">Samsung Knox</span></div>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="time">Mar 2021 — Jun 2021</div>
-            <div class="node" aria-hidden="true"></div>
-            <div class="role card">
-              <div class="role-head">
-                <div class="company">
-                  <img class="company-logo" src="https://www.google.com/s2/favicons?domain=btracsolutions.com&sz=128" alt="Btrac Solutions logo" />
-                  <div>
-                    <h3>Btrac Solutions</h3>
-                    <div class="mini">Android Engineer · Project: Ami Probashi · Dhaka, Bangladesh</div>
-                  </div>
-                </div>
-                <span class="badge">Enterprise delivery</span>
-              </div>
-              <ul class="clean">
-                <li>Delivered Android features for the Ami Probashi ecosystem in a production delivery environment.</li>
-                <li>Integrated REST and GraphQL APIs, optimized network flows, and collaborated with backend/product teams under Agile delivery.</li>
-              </ul>
-              <div class="pill-row"><span class="pill">Android</span><span class="pill">Kotlin</span><span class="pill">REST</span><span class="pill">GraphQL</span><span class="pill">Agile</span></div>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="time">Dec 2018 — Mar 2021</div>
-            <div class="node" aria-hidden="true"></div>
-            <div class="role card">
-              <div class="role-head">
-                <div class="company">
-                  <img class="company-logo" src="https://images.crunchbase.com/image/upload/c_pad,h_160,w_160,f_auto,b_white,q_auto:eco,dpr_2/ijwvprhaxwomyxhq1ldg?ik-sanitizeSvg=true" alt="TBLTechNerds logo" />
-                  <div>
-                    <h3>TBLTechNerds</h3>
-                    <div class="mini">Software Engineer · Android · Denver, USA · Remote</div>
-                  </div>
-                </div>
-                <span class="badge">Remote engineering</span>
-              </div>
-              <ul class="clean">
-                <li>Delivered multiple Android applications from concept to production in a remote international development setup.</li>
-                <li>Worked across planning, implementation, testing, release, REST API integration, documentation, and distributed team collaboration.</li>
-              </ul>
-              <div class="pill-row"><span class="pill">Android</span><span class="pill">Kotlin/Java</span><span class="pill">REST APIs</span><span class="pill">SDLC</span><span class="pill">Remote</span></div>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="time">Jan 2018 — Dec 2018</div>
-            <div class="node" aria-hidden="true"></div>
-            <div class="role card">
-              <div class="role-head">
-                <div class="company">
-                  <img class="company-logo" src="https://media.licdn.com/dms/image/v2/C5103AQFa0DwJDXx_fg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1552581442601?e=1781740800&v=beta&t=GyOKmNXUREOSQDSOWr7k2iE799LSBgQgMifFt1c2NJg" alt="Glitch Studios logo" />
-                  <div>
-                    <h3>Glitch Studios</h3>
-                    <div class="mini">Software Engineer · Android · Dhaka, Bangladesh</div>
-                  </div>
-                </div>
-                <span class="badge">Foundation</span>
-              </div>
-              <ul class="clean">
-                <li>Built native Android applications using Java, Android SDK, MVP/MVC, SQLite, networking, and Android platform components.</li>
-                <li>Strengthened mobile engineering foundations through early production delivery, debugging, performance tuning, and UI implementation.</li>
-              </ul>
-              <div class="pill-row"><span class="pill">Android SDK</span><span class="pill">Java</span><span class="pill">SQLite</span><span class="pill">MVP/MVC</span><span class="pill">UI</span></div>
-            </div>
-          </article>
-
-          <article class="timeline-item">
-            <div class="time">2023 — Present</div>
-            <div class="node" aria-hidden="true"></div>
-            <div class="role card">
-              <div class="role-head">
-                <div class="company">
-                  <img class="company-logo" src="https://cdn.ylnk.cc/assets/android-chrome-192x192.png" alt="yLnk logo" />
-                  <div>
-                    <h3>yLnk</h3>
-                    <div class="mini">Founder / Full-Stack Product Engineer · Kotlin Backend + Nuxt.js</div>
-                  </div>
-                </div>
-                <span class="badge">Product ownership</span>
-              </div>
-              <ul class="clean">
-                <li>Built and maintained a production URL, QR, LinkFolio, survey, branded domain, analytics, and product platform.</li>
-                <li>Owned backend Kotlin/Spring Boot, Nuxt.js frontend, product UX, deployment flow, SEO, and customer-facing delivery.</li>
-              </ul>
-              <div class="pill-row"><span class="pill">Spring Boot</span><span class="pill">Kotlin</span><span class="pill">Nuxt.js</span><span class="pill">MongoDB</span><span class="pill">SEO</span><span class="pill">Product</span></div>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -854,7 +972,7 @@
           <p>Available for senior Android, mobile lead, full-stack product engineering, technical leadership, remote and sponsorship-aligned opportunities.</p>
           <div class="actions">
             <a class="button primary" href="mailto:rommansabbir@gmail.com"><span class="btn-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 5.75A2.75 2.75 0 0 1 5.75 3h12.5A2.75 2.75 0 0 1 21 5.75v12.5A2.75 2.75 0 0 1 18.25 21H5.75A2.75 2.75 0 0 1 3 18.25V5.75Zm2.2.25 6.8 5.44L18.8 6H5.2Zm13.3 1.82-5.88 4.7a1 1 0 0 1-1.24 0L5.5 7.82v10.43c0 .41.34.75.75.75h11.5c.41 0 .75-.34.75-.75V7.82Z"/></svg></span>Email Me</a>
-            <a class="button" href="https://ylnk.cc/mycv?pf" target="_blank" rel="noopener"><span class="btn-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3.75A1.75 1.75 0 0 1 8.75 2h5.79c.46 0 .9.18 1.24.51l3.71 3.71c.33.33.51.78.51 1.24v12.79A1.75 1.75 0 0 1 18.25 22H8.75A1.75 1.75 0 0 1 7 20.25V3.75Z" fill="currentColor" opacity="0.18"/><path d="M14.5 2.75V6A1.5 1.5 0 0 0 16 7.5h3.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.75 11.25h6.5M9.75 14.75h6.5M9.75 18.25h4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Updated CV</a>
+            <a class="button" href="https://ylnk.cc/mycv?ln" target="_blank" rel="noopener"><span class="btn-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3.75A1.75 1.75 0 0 1 8.75 2h5.79c.46 0 .9.18 1.24.51l3.71 3.71c.33.33.51.78.51 1.24v12.79A1.75 1.75 0 0 1 18.25 22H8.75A1.75 1.75 0 0 1 7 20.25V3.75Z" fill="currentColor" opacity="0.18"/><path d="M14.5 2.75V6A1.5 1.5 0 0 0 16 7.5h3.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.75 11.25h6.5M9.75 14.75h6.5M9.75 18.25h4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Updated CV</a>
             <a class="button" href="https://www.linkedin.com/in/rommansabbir/" target="_blank" rel="noopener"><span class="btn-icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2.01 2.01 0 1 0 5.3 7.02 2.01 2.01 0 0 0 5.25 3Zm4.06 5.5V20h3.37v-6.05c0-1.6.31-3.15 2.3-3.15 1.96 0 1.99 1.83 1.99 3.25V20H20.4v-6.64c0-3.26-.7-5.77-4.5-5.77-1.82 0-3.03 1-3.53 1.95h-.05V8.5H9.31Z"/></svg></span>LinkedIn</a>
           </div>
         </div>
