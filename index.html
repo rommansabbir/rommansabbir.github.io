@@ -592,6 +592,135 @@
       padding-top: 18px;
     }
 
+    /* ── Consultation Section ── */
+.consult-section {
+  padding: 52px 0 58px;
+  background: #111827;
+  position: relative;
+  overflow: hidden;
+}
+.consult-section::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10%;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(37,99,235,.30), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(15,118,110,.22), transparent 38%);
+  pointer-events: none;
+}
+.consult-section > * { position: relative; }
+
+.consult-head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.consult-head .kicker { color: #93c5fd; }
+.consult-head .kicker::before { background: #93c5fd; }
+.consult-head h2 { color: #fff; margin: 10px 0 12px; }
+.consult-head p { color: #9ca3af; font-size: 17px; max-width: 640px; margin: 0 auto; }
+
+.consult-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.consult-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.consult-card:hover {
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.22);
+  transform: translateY(-2px);
+}
+.consult-card.featured {
+  border-color: rgba(37,99,235,.55);
+  background: rgba(37,99,235,.12);
+  position: relative;
+}
+.consult-card.featured::after {
+  content: "Most Popular";
+  position: absolute;
+  top: -1px; right: 20px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 0 0 10px 10px;
+}
+
+.consult-icon {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  display: grid; place-items: center;
+  font-size: 22px;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+.consult-card h3 { color: #fff; font-size: 19px; margin: 0 0 6px; letter-spacing: -.02em; }
+.consult-duration { color: #6b7280; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+.consult-card p { color: #9ca3af; font-size: 14px; margin: 0; flex: 1; line-height: 1.6; }
+
+.consult-price {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.price-tag { color: #fff; font-size: 22px; font-weight: 900; letter-spacing: -.03em; }
+.price-tag small { font-size: 13px; color: #6b7280; font-weight: 700; }
+
+.consult-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease;
+  white-space: nowrap;
+}
+.consult-btn:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.30); }
+.consult-card.featured .consult-btn {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.consult-card.featured .consult-btn:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+.consult-note {
+  text-align: center;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 700;
+}
+.consult-note a { color: #93c5fd; text-decoration: none; }
+.consult-note a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .consult-cards { grid-template-columns: 1fr; }
+  .consult-card.featured::after { font-size: 10px; }
+}
+
   </style>
 </head>
 <body>
@@ -612,6 +741,7 @@
         <a href="#awards">Awards</a>
         <a href="#writing">Writing</a>
         <a href="#music">Music</a>
+        <a href="#hire">Hire Me</a>
         <a class="resume" href="https://ylnk.cc/mycv?pf" target="_blank" rel="noopener">Resume</a>
       </nav>
     </div>
@@ -662,6 +792,66 @@
         </div>
       </div>
     </section>
+
+    <section class="consult-section" id="hire">
+  <div class="container">
+    <div class="consult-head">
+      <span class="kicker">Work With Me</span>
+      <h2>Available for consultation & advisory</h2>
+      <p>8+ years shipping Android at scale. Book a session — architecture reviews, code audits, or ongoing technical advisory for your team.</p>
+    </div>
+
+    <div class="consult-cards">
+
+      <!-- Discovery Call -->
+      <article class="consult-card">
+        <div class="consult-icon">📞</div>
+        <h3>Discovery Call</h3>
+        <div class="consult-duration">⏱ 30 minutes</div>
+        <p>Let's talk about your product, your challenges, and whether I'm the right fit. No commitment — just a conversation.</p>
+        <div class="consult-price">
+          <span class="price-tag">Free</span>
+          <a class="consult-btn" href="https://cal.com/rommansabbir/30min" target="_blank" rel="noopener">
+            Book Now →
+          </a>
+        </div>
+      </article>
+
+      <!-- Architecture Review -->
+      <article class="consult-card featured">
+        <div class="consult-icon">🏗️</div>
+        <h3>Architecture Review</h3>
+        <div class="consult-duration">⏱ 60 minutes</div>
+        <p>Deep-dive into your Android codebase or system design. Get clear, actionable recommendations on architecture, patterns, and scalability.</p>
+        <div class="consult-price">
+          <span class="price-tag">Paid <small>/ session</small></span>
+          <a class="consult-btn" href="https://cal.com/rommansabbir/architecturereview" target="_blank" rel="noopener">
+            Book Now →
+          </a>
+        </div>
+      </article>
+
+      <!-- Ongoing Advisory -->
+      <article class="consult-card">
+        <div class="consult-icon">🔁</div>
+        <h3>Ongoing Advisory</h3>
+        <div class="consult-duration">⏱ 45 minutes / week</div>
+        <p>Regular weekly sessions for teams that need a senior Android voice — code reviews, architectural decisions, team mentoring, release guidance.</p>
+        <div class="consult-price">
+          <span class="price-tag">Retainer <small>/ month</small></span>
+          <a class="consult-btn" href="https://cal.com/rommansabbir/ongoingadvisory" target="_blank" rel="noopener">
+            Book Now →
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="consult-note">
+      Not sure which fits? Start with the free <a href="https://cal.com/rommansabbir/30min" target="_blank" rel="noopener">Discovery Call</a> — we'll figure it out together.
+    </p>
+  </div>
+</section>
 
     <section id="focus">
       <div class="container">
