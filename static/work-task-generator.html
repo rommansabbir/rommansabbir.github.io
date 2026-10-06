@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Update Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#172033',
+            muted: '#667085',
+            line: '#e5e7eb',
+            soft: '#f8fafc',
+            accent: '#2563eb'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #f5f7fb; }
+    textarea, input { outline: none; }
+    .task-row { animation: slideIn .15s ease-out; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+    .wa-preview { white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+
+<body class="min-h-screen text-ink">
+  <div class="max-w-6xl mx-auto px-4 py-6 md:py-10">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-blue-600 mb-1">Internal Utility</p>
+          <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Work Update Generator</h1>
+          <p class="text-sm text-muted mt-1">Generate clean, WhatsApp-ready daily work updates.</p>
+        </div>
+        <button id="resetBtn" class="text-sm font-medium text-gray-500 hover:text-gray-900 transition self-start sm:self-auto">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode -->
+    <div class="bg-white border border-line rounded-2xl p-1.5 flex gap-1 mb-5 shadow-sm">
+      <button data-mode="start" class="mode-btn flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition">
+        Work Start
+      </button>
+      <button data-mode="submit" class="mode-btn flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition">
+        Work Submit
+      </button>
+    </div>
+
+    <main class="grid lg:grid-cols-2 gap-5">
+      <!-- Editor -->
+      <section class="bg-white border border-line rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-line">
+          <h2 class="font-semibold">Message Details</h2>
+          <p id="modeHint" class="text-xs text-muted mt-1">Plan your work for today.</p>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <!-- Common -->
+          <div class="grid sm:grid-cols-3 gap-3">
+            <label class="block">
+              <span class="text-xs font-semibold text-gray-600">Plan Date</span>
+              <input id="date" type="text" placeholder="6 / 10 / 2026"
+                class="mt-1.5 w-full rounded-xl border border-line bg-soft px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-gray-600">Employee ID</span>
+              <input id="employee" type="text" value="AP-004"
+                class="mt-1.5 w-full rounded-xl border border-line bg-soft px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-gray-600">Work Location</span>
+              <input id="location" type="text" value="WFH"
+                class="mt-1.5 w-full rounded-xl border border-line bg-soft px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+            </label>
+          </div>
+
+          <!-- Start -->
+          <div id="startFields" class="space-y-5">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-sm font-semibold">Today’s Tasks</label>
+                <button id="addStartTask" class="text-xs font-semibold text-blue-600 hover:text-blue-800">+ Add task</button>
+              </div>
+              <div id="startTasks" class="space-y-2"></div>
+            </div>
+            <label class="block">
+              <span class="text-sm font-semibold">Blocker / Dependency</span>
+              <input id="startBlocker" type="text" placeholder="None"
+                class="mt-2 w-full rounded-xl border border-line bg-soft px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <div id="submitFields" class="space-y-5 hidden">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-sm font-semibold">Today’s Completed Tasks</label>
+                <button id="addSubmitTask" class="text-xs font-semibold text-blue-600 hover:text-blue-800">+ Add task</button>
+              </div>
+              <div id="submitTasks" class="space-y-2"></div>
+            </div>
+
+            <label class="block">
+              <span class="text-sm font-semibold">Observations</span>
+              <textarea id="observations" rows="4" placeholder="Optional observations..."
+                class="mt-2 w-full rounded-xl border border-line bg-soft px-3 py-2.5 text-sm resize-y focus:border-blue-500 focus:ring-2 focus:ring-blue-100"></textarea>
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-semibold">Git Commits</span>
+              <input id="commits" type="text" placeholder="b2ed3607, 993ac59d, edd87420"
+                class="mt-2 w-full rounded-xl border border-line bg-soft px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-semibold">Blocker</span>
+              <input id="submitBlocker" type="text" placeholder="None"
+                class="mt-2 w-full rounded-xl border border-line bg-soft px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preview -->
+      <section class="bg-white border border-line rounded-2xl shadow-sm overflow-hidden lg:sticky lg:top-5 lg:self-start">
+        <div class="px-5 py-4 border-b border-line flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-semibold">WhatsApp Output</h2>
+            <p class="text-xs text-muted mt-1">Ready to paste directly into the group.</p>
+          </div>
+          <button id="copyBtn" class="rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-sm font-semibold transition">
+            Copy
+          </button>
+        </div>
+
+        <div class="p-5">
+          <div id="preview" class="wa-preview rounded-xl bg-[#f8fafc] border border-line p-4 text-sm leading-6 min-h-[330px]"></div>
+        </div>
+      </section>
+    </main>
+
+    <p id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 bg-gray-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg transition-all pointer-events-none">
+      Copied to clipboard
+    </p>
+  </div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let mode = 'start';
+
+  const state = {
+    startTasks: ['Fix & Send builds on Probashi Prohori - based on feedback/test results'],
+    submitTasks: [
+      'Agent dashboard header UI update & added larvel pagination support.',
+      'Fixed Android 16 and others OS download permissions issue fixed (Global) to download purchased policy external documents.',
+      'Policy purchase applications: Added IME padding to show hidden input fields under keyboard on personal and nominee form page.',
+      'Policy purchase applications: Disabled user input while network operating is ongoing.',
+      'Agent sign up personal info page: Bank list and branch is searchable dialog now instead of a basic dropdown.'
+    ]
+  };
+
+  function today() {
+    const d = new Date();
+    return `${d.getDate()} / ${d.getMonth() + 1} / ${d.getFullYear()}`;
+  }
+
+  $('date').value = today();
+
+  function taskRow(container, value = '') {
+    const row = document.createElement('div');
+    row.className = 'task-row flex gap-2';
+    row.innerHTML = `
+      <input type="text" value="${escapeAttr(value)}" placeholder="Enter task..."
+        class="task-input min-w-0 flex-1 rounded-xl border border-line bg-soft px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100" />
+      <button type="button" class="remove-task shrink-0 w-10 rounded-xl border border-line text-gray-400 hover:text-red-500 hover:border-red-200 transition" aria-label="Remove task">×</button>
+    `;
+    row.querySelector('.remove-task').onclick = () => {
+      row.remove();
+      render();
+    };
+    row.querySelector('.task-input').addEventListener('input', render);
+    container.appendChild(row);
+  }
+
+  function renderTasks() {
+    const start = $('startTasks');
+    const submit = $('submitTasks');
+
+    if (!start.children.length) taskRow(start);
+    if (!submit.children.length) taskRow(submit);
+
+    if (start.children.length === 0) taskRow(start);
+  }
+
+  function values(container) {
+    return [...container.querySelectorAll('.task-input')]
+      .map(x => x.value.trim())
+      .filter(Boolean);
+  }
+
+  function numbered(items) {
+    return items.map((x, i) => `${i + 1}. ${x}`).join('\n');
+  }
+
+  function bullets(items) {
+    return items.map(x => `• ${x}`).join('\n');
+  }
+
+  function generate() {
+    const date = $('date').value.trim() || today();
+    const employee = $('employee').value.trim() || '—';
+    const location = $('location').value.trim() || '—';
+
+    let output = `Plan: ${date}\nEmployee ID: ${employee}\nWork Location: ${location}\n\n`;
+
+    if (mode === 'start') {
+      const tasks = values($('startTasks'));
+      output += `Today’s Tasks:\n${tasks.length ? numbered(tasks) : '1. —'}\n\n`;
+      output += `Blocker/Dependency: ${$('startBlocker').value.trim() || 'None'}`;
+    } else {
+      const tasks = values($('submitTasks'));
+      output += `Today’s Completed Tasks (Enhancement):\n${tasks.length ? bullets(tasks) : '• —'}\n\n`;
+      output += `Observations:\n${$('observations').value.trim() || 'None'}\n\n`;
+      output += `Git Commits:\n${$('commits').value.trim() || 'None'}\n\n`;
+      output += `Blocker: ${$('submitBlocker').value.trim() || 'None'}`;
+    }
+
+    $('preview').textContent = output;
+  }
+
+  function escapeAttr(value) {
+    return String(value)
+      .replaceAll('&', '&amp;')
+      .replaceAll('"', '&quot;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;');
+  }
+
+  function setMode(next) {
+    mode = next;
+    $('startFields').classList.toggle('hidden', mode !== 'start');
+    $('submitFields').classList.toggle('hidden', mode !== 'submit');
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      const active = btn.dataset.mode === mode;
+      btn.className = `mode-btn flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+        active ? 'bg-gray-900 text-white shadow-sm' : 'text-gray-500 hover:bg-gray-100'
+      }`;
+    });
+
+    $('modeHint').textContent = mode === 'start'
+      ? 'Plan your work for today.'
+      : 'Summarize completed work and delivery details.';
+    render();
+  }
+
+  function render() {
+    generate();
+  }
+
+  $('addStartTask').onclick = () => { taskRow($('startTasks')); render(); };
+  $('addSubmitTask').onclick = () => { taskRow($('submitTasks')); render(); };
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.onclick = () => setMode(btn.dataset.mode);
+  });
+
+  document.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', render);
+  });
+
+  $('copyBtn').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('preview').textContent);
+      $('toast').classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => $('toast').classList.add('translate-y-20', 'opacity-0'), 1400);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = $('preview').textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      $('toast').classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => $('toast').classList.add('translate-y-20', 'opacity-0'), 1400);
+    }
+  };
+
+  $('resetBtn').onclick = () => {
+    $('date').value = today();
+    $('employee').value = 'AP-004';
+    $('location').value = 'WFH';
+    $('startBlocker').value = '';
+    $('observations').value = '';
+    $('commits').value = '';
+    $('submitBlocker').value = '';
+
+    $('startTasks').innerHTML = '';
+    $('submitTasks').innerHTML = '';
+    state.startTasks.forEach(x => taskRow($('startTasks'), x));
+    state.submitTasks.forEach(x => taskRow($('submitTasks'), x));
+    setMode('start');
+  };
+
+  // Initial rows
+  state.startTasks.forEach(x => taskRow($('startTasks'), x));
+  state.submitTasks.forEach(x => taskRow($('submitTasks'), x));
+  setMode('start');
+})();
+</script>
+</body>
+</html>
