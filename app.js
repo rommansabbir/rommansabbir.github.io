@@ -175,33 +175,44 @@
   const tracksWrap = document.getElementById("tracks");
   let activeFilter = "all";
 
+  const matchesFilter = (t) =>
+    activeFilter === "all" ||
+    t.genre === activeFilter ||
+    (activeFilter === "edm" && t.genre === "dnb");
+
+  function initialsFor(title) {
+    return title
+      .replace(/[^\p{L}\p{N} ]/gu, " ")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 3)
+      .map((word) => word[0])
+      .join("")
+      .toUpperCase();
+  }
+
   function renderTracks() {
     if (!tracksWrap) return;
     tracksWrap.innerHTML = "";
-    let shown = 0;
 
     TRACKS.forEach((t, i) => {
-      const visible = activeFilter === "all" || t.genre === activeFilter;
       const li = document.createElement("li");
-      li.className = visible ? "" : "is-hidden";
-      if (visible) shown++;
-
+      li.className = `release${matchesFilter(t) ? "" : " is-hidden"}`;
       const genreLabel = GENRE_LABELS[t.genre] || "MUSIC";
-      const yearPart = t.year ? ` · ${t.year}` : "";
       li.innerHTML = `
-        <span class="t-index">${String(i + 1).padStart(2, "0")}</span>
-        <span class="t-title">${t.title}<span class="t-note">${t.note}${yearPart}</span></span>
-        <span class="t-genre">${genreLabel}</span>
-        <a class="t-play" href="${t.url}" target="_blank" rel="noopener">▶ LISTEN</a>
+        <a class="release__art art--${t.genre}" href="${t.url}" target="_blank" rel="noopener" aria-label="Listen to ${t.title}">
+          <span class="release__mono">RS · ${String(i + 1).padStart(3, "0")}</span>
+          <span class="release__initials">${initialsFor(t.title)}</span>
+          <span class="release__play" aria-hidden="true">▶</span>
+        </a>
+        <div class="release__meta">
+          <h3 class="release__title">${t.title}</h3>
+          <p class="release__note">${t.note}</p>
+          <p class="release__sub"><span class="t-genre">${genreLabel}</span><span class="release__year">${t.year ?? "—"}</span></p>
+        </div>
       `;
       tracksWrap.appendChild(li);
     });
-
-    if (shown === 0) {
-      const li = document.createElement("li");
-      li.innerHTML = `<span class="t-index">--</span><span class="t-title">Nothing in this filter yet.</span>`;
-      tracksWrap.appendChild(li);
-    }
   }
 
   if (filtersWrap) {
@@ -222,6 +233,25 @@
     });
   }
   renderTracks();
+
+  /* now-spinning ticker */
+  const spinning = document.getElementById("now-spinning");
+  if (spinning && !prefersReducedMotion) {
+    const picks = TRACKS.slice(0, 5).map((t) => t.title);
+    let spinIndex = 0;
+    setInterval(() => {
+      spinIndex = (spinIndex + 1) % picks.length;
+      spinning.style.opacity = "0";
+      setTimeout(() => {
+        spinning.textContent = picks[spinIndex];
+        spinning.style.opacity = "1";
+      }, 240);
+    }, 3800);
+  }
+
+  /* release counter */
+  const releaseCount = document.getElementById("stat-releases");
+  if (releaseCount) releaseCount.textContent = String(TRACKS.length);
 
   /* ---------- footer year ---------- */
   document.querySelectorAll(".year").forEach((el) => {

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;700&family=Unbounded:wght@300;400;600;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261217" />
+<link rel="stylesheet" href="styles.css?v=20261217b" />
 </head>
 <body>
 
@@ -340,16 +340,25 @@
 
     <section class="mhero" id="m-top">
       <div class="mhero__inner">
-        <p class="mhero__eyebrow">ELECTRONIC MUSIC PRODUCER · DHAKA, BD</p>
+        <p class="mhero__eyebrow"><span class="rec-dot" aria-hidden="true"></span>ELECTRONIC MUSIC PRODUCER · DHAKA, BD</p>
         <h1 class="mhero__title">ROMMAN<span>SABBIR</span></h1>
         <p class="mhero__lede">Synthwave, melodic techno, lo-fi and Bangla remixes. Built late at night, in the space between a compiler and a synth.</p>
-        <div class="mhero__links" id="platform-links"></div>
-      </div>
-      <div class="vinyl" aria-hidden="true">
-        <div class="vinyl__disc">
-          <div class="vinyl__label"><span>RS</span><em>SIDE A</em></div>
+        <div class="mhero__actions">
+          <a class="mbtn mbtn--solid" href="https://ylnk.cc/spotify-rommansabbir" target="_blank" rel="noopener">▶ PLAY ON SPOTIFY</a>
+          <a class="mbtn mbtn--ghost" href="#discography">EXPLORE DISCOGRAPHY</a>
         </div>
-        <div class="vinyl__shadow"></div>
+        <div class="mhero__links" id="platform-links" aria-label="Streaming platforms"></div>
+      </div>
+      <div class="mhero__art">
+        <div class="vinyl" aria-hidden="true">
+          <div class="vinyl__disc">
+            <div class="vinyl__label"><span>RS</span><em>SIDE A</em></div>
+          </div>
+        </div>
+        <div class="nowspinning">
+          <span class="nowspinning__label">● NOW SPINNING</span>
+          <span class="nowspinning__track" id="now-spinning">Ekla Duniya</span>
+        </div>
       </div>
     </section>
 
@@ -358,23 +367,64 @@
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <section class="msection">
+    <div class="mstats" aria-label="Music statistics">
+      <div><b id="stat-releases">22</b><span>RELEASES</span></div>
+      <div><b>9</b><span>GENRES</span></div>
+      <div><b>7</b><span>PLATFORMS</span></div>
+      <div><b>∞</b><span>LATE NIGHTS</span></div>
+    </div>
+
+    <div class="mmarquee" aria-hidden="true">
+      <div class="mmarquee__track">
+        <span>SYNTHWAVE ✦ MELODIC TECHNO ✦ LO-FI ✦ EDM ✦ BANGLA REMIX ✦ ELECTRO HOUSE ✦ PROGRESSIVE ✦ TRANCE ✦ DRUM &amp; BASS ✦</span>
+        <span>SYNTHWAVE ✦ MELODIC TECHNO ✦ LO-FI ✦ EDM ✦ BANGLA REMIX ✦ ELECTRO HOUSE ✦ PROGRESSIVE ✦ TRANCE ✦ DRUM &amp; BASS ✦</span>
+      </div>
+    </div>
+
+    <section class="msection" id="discography">
       <div class="msection__head">
-        <h2>DISCOGRAPHY</h2>
-        <p>Everything public, grouped by mood. Filter it.</p>
+        <span class="msection__num">A1</span>
+        <div>
+          <h2>DISCOGRAPHY</h2>
+          <p>Everything public, grouped by mood. Filter it.</p>
+        </div>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter releases"></div>
-      <ul class="tracks" id="tracks"></ul>
-      <p class="tracks__note">Streaming links: the platform row above. More releases are one line away in <code>app.js</code>.</p>
+      <ul class="release-grid" id="tracks"></ul>
+      <p class="tracks__note">Every cover links to a stream. More releases are one line away in <code>app.js</code>.</p>
+    </section>
+
+    <section class="msection msection--sound">
+      <div class="msection__head">
+        <span class="msection__num">A2</span>
+        <div>
+          <h2>THE SOUND</h2>
+          <p>Genre DNA, straight from the discography.</p>
+        </div>
+      </div>
+      <div class="sound-grid">
+        <article class="sound-card">
+          <h3>MELODIC TECHNO</h3>
+          <p>Hypnotic grooves, warm low end and emotive leads. The late-night side of the catalogue.</p>
+          <ul class="mtags"><li>Moina Go</li><li>Ekla Duniya</li><li>O Bondhu Lal Golapi</li></ul>
+        </article>
+        <article class="sound-card">
+          <h3>SYNTHWAVE</h3>
+          <p>Retro-futurist neon, gated drums and analog-style pads. Chrome on the horizon.</p>
+          <ul class="mtags"><li>Synthcity</li><li>Chiro Odhora</li><li>Moody Neon Lights</li></ul>
+        </article>
+        <article class="sound-card">
+          <h3>LO-FI &amp; BANGLA</h3>
+          <p>Soft-focus reworks of Bangla classics, tape warmth and long reverb tails.</p>
+          <ul class="mtags"><li>Jao Pakhi Bolo Tare</li><li>Jhora Pata</li><li>Moner Ekla Ghore</li></ul>
+        </article>
+      </div>
+      <ul class="genres__list" aria-label="Genres">
+        <li>Synthwave</li><li>Melodic Techno</li><li>Lo-Fi</li><li>EDM</li><li>Electro House</li><li>Progressive</li><li>Trance</li><li>Bangla Remix</li><li>Drum &amp; Bass</li>
+      </ul>
     </section>
 
     <section class="msection msection--split">
-      <div class="genres">
-        <h2>SOUND</h2>
-        <ul class="genres__list">
-          <li>Synthwave</li><li>Melodic Techno</li><li>Lo-Fi</li><li>EDM</li><li>Electro House</li><li>Progressive</li><li>Trance</li><li>Bangla Remix</li><li>Drum &amp; Bass</li>
-        </ul>
-      </div>
       <div class="mawards">
         <h2>ON STAGE</h2>
         <ul class="plainlist">
@@ -384,6 +434,11 @@
         </ul>
         <p class="mquote">"Two crafts, one brain: the same attention to structure, only one of them compiles."</p>
       </div>
+      <div class="mbooking">
+        <h2>BOOKINGS &amp; COLLABS</h2>
+        <p>Remix requests, features, sync licensing or a live set — the inbox is open.</p>
+        <a class="mbtn mbtn--solid" href="mailto:rommansabbir@gmail.com">rommansabbir@gmail.com</a>
+      </div>
     </section>
 
     <footer class="mfoot">
@@ -392,6 +447,6 @@
     </footer>
   </main>
 
-  <script src="app.js?v=20261217"></script>
+  <script src="app.js?v=20261217b"></script>
 </body>
 </html>
